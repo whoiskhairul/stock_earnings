@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Press Publisher</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 2rem; line-height: 1.4; }
+    .wrap { max-width: 900px; margin: 0 auto; }
+    textarea, input[type="text"] { width: 100%; padding: 0.6rem; margin: 0.3rem 0 0.8rem; }
+    textarea { min-height: 180px; }
+    .ok { background: #e8f8eb; border: 1px solid #8fd19e; padding: 0.7rem; }
+    .err { background: #ffe9e9; border: 1px solid #d77; padding: 0.7rem; }
+    button { padding: 0.6rem 1rem; cursor: pointer; }
+    .meta { background: #f6f6f6; padding: 0.8rem; margin: 1rem 0; border: 1px solid #ddd; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <h1>Mock Press Publisher</h1>
+    <p>Create a release and publish it immediately to test monitor detection.</p>
+
+    {% if created %}
+      <div class="ok">
+        Press release created{% if published %} and published{% endif %}.
+      </div>
+    {% endif %}
+    {% if error %}
+      <div class="err">{{ error }}</div>
+    {% endif %}
+
+    <div class="meta">
+      <div><strong>Use this listing URL in your watch:</strong> {{ listing_url }}</div>
+      <div><strong>Optional latest API:</strong> {{ latest_api_url }}</div>
+    </div>
+
+    <form method="post">
+      {% csrf_token %}
+      <label for="title">Title</label>
+      <input id="title" name="title" type="text" value="{{ form_values.title }}" placeholder="Acme Corp Reports First Quarter 2026 Financial Results" />
+
+      <label for="summary">Summary</label>
+      <textarea id="summary" name="summary" style="min-height: 80px;">{{ form_values.summary }}</textarea>
+
+      <label for="content">Content</label>
+      <textarea id="content" name="content">{{ form_values.content }}</textarea>
+
+      <label>
+        <input type="checkbox" name="publish_now" checked />
+        Publish now
+      </label>
+      <div style="margin-top: 0.8rem;">
+        <button type="submit">Create Press Release</button>
+      </div>
+    </form>
+
+    <h2>Recent Published</h2>
+    <ul>
+      {% for release in published_releases %}
+        <li>
+          <a href="{% url 'mock-press-detail' slug=release.slug %}">{{ release.title }}</a>
+          ({{ release.published_at }})
+        </li>
+      {% empty %}
+        <li>No published releases yet.</li>
+      {% endfor %}
+    </ul>
+  </div>
+</body>
+</html>

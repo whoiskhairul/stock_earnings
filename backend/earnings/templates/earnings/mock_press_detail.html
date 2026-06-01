@@ -1,0 +1,20 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ release.title }}</title>
+</head>
+<body>
+  <article>
+    <h1>{{ release.title }}</h1>
+    {% if release.published_at %}
+      <p><strong>Published:</strong> <time datetime="{{ release.published_at|date:'c' }}">{{ release.published_at }}</time></p>
+    {% endif %}
+    {% if release.summary %}
+      <p>{{ release.summary|linebreaksbr }}</p>
+    {% endif %}
+    <div>{{ release.content|linebreaksbr }}</div>
+  </article>
+</body>
+</html>

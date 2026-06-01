@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mock Press Releases</title>
+</head>
+<body>
+  <h1>Mock Press Releases</h1>
+  <p><a href="{% url 'mock-press-feed' %}">RSS Feed</a></p>
+  <ul>
+    {% for release in releases %}
+      <li>
+        <a href="{% url 'mock-press-detail' slug=release.slug %}">{{ release.title }}</a>
+        {% if release.published_at %}
+          <time datetime="{{ release.published_at|date:'c' }}">{{ release.published_at }}</time>
+        {% endif %}
+      </li>
+    {% empty %}
+      <li>No releases published yet.</li>
+    {% endfor %}
+  </ul>
+</body>
+</html>
